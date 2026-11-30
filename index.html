@@ -43,7 +43,6 @@
     <a href="#method">Method</a>
     <a href="#skills">Skills</a>
       <a href="#deploy">Deployment</a>
-    <a href="#faq">Questions</a>
   </div>
   <a class="pill out" href="#cite">Cite</a>
   <a class="pill solid" aria-disabled="true">Code soon</a>
@@ -72,13 +71,13 @@
   <div class="wrap hero-stage">
     <figure class="rv" style="margin:0">
       <video class="vid" data-src="media/real/teaser_dance.mp4?v=6" poster="media/real/teaser_dance.jpg?v=6" muted loop playsinline preload="none" aria-label="Highlights: three operators in VR dance three robots in sync; a Unitree G1 holds long balances on one leg, first with its arms spread and a knee raised, then leaning forward with the other leg stretched back; it copies an operator's kicks, traps and kicks a ball, lies on the floor and stands back up; two robots carry a box together, play soccer and spar; the three robots squat and stand up together"></video>
-      <figcaption class="vcap"><b>Real robots, live.</b> VR operators move the robots in real time: three robots dancing together, long balances on one leg, kicks, kicking a ball, getting up from the floor, carrying a box, soccer, sparring. Every robot in these clips runs InstantGMT.</figcaption>
+      <figcaption class="vcap"><b>Real robots, live</b></figcaption>
     </figure>
     <div class="stats">
       <div class="stat rv"><span class="v">15 min</span><span class="k">of training</span></div>
-      <div class="stat rv"><span class="v">1 GPU</span><span class="k">one desktop RTX 5090</span></div>
-      <div class="stat rv"><span class="v">1–3</span><span class="k">of 198 held-out motions fall after 15 min</span></div>
-      <div class="stat rv"><span class="v">0</span><span class="k">changes to the network, observations or rewards</span></div>
+      <div class="stat rv"><span class="v">1 GPU</span><span class="k">RTX 5090</span></div>
+      <div class="stat rv"><span class="v">1–3</span><span class="k">falls in 198 held-out motions</span></div>
+      <div class="stat rv"><span class="v">0</span><span class="k">changes to network or rewards</span></div>
     </div>
   </div>
 </section>
@@ -88,14 +87,14 @@
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">One policy, in minutes</p>
     <h2 class="h2 rv">Endless choices.<br>Learned in 15 minutes.</h2>
-    <p class="lede rv">An operator never follows a script: every few seconds the stream can branch into a new gait, a new style, a turn, a run. One InstantGMT policy tracks every branch, and it gets there fast. <b>After 15 minutes on one GPU it falls on 1–3 of 198 held-out motions; in the same 15 minutes SuperMimic falls on 11–14 and PPO on 100–110.</b> <span class="live-only">Below, each panel replays that policy's own MuJoCo rollout on the same stream, recorded with the push test on.</span></p>
+    <p class="lede rv">One policy follows every branch of a live stream.</p>
   </div>
   <div class="wrap">
     <div class="mt3 rv" id="mtree3">
       <div class="mt3-top">
         <span class="mt3-clock">15 min</span>
-        <span class="mt3-q">of training for every policy · one GPU · same 22.6&nbsp;h motion library · same streaming goal</span>
-        <span class="mt3-sel" hidden>Hard motions: held-out segments on which SuperMimic or PPO fell when tested alone. Fall counts below are over all 198 motions.</span>
+        <span class="mt3-q">one GPU · same data · same goal</span>
+        <span class="mt3-sel" hidden>Hard motions shown; counts over all 198.</span>
       </div>
       <div class="mt3-stage">
         <canvas role="img" aria-label="Three policies track the same branching stream of motions"></canvas>
@@ -142,12 +141,12 @@
       </div>
     </div>
     <div class="stats">
-      <div class="stat rv"><span class="v">15 min</span><span class="k">of training on one GPU, for every policy</span></div>
-      <div class="stat rv"><span class="v">1–3</span><span class="k">of 198 held-out motions InstantGMT falls on</span></div>
-      <div class="stat rv"><span class="v">11–14</span><span class="k">SuperMimic, same GPU, data, goal and time</span></div>
-      <div class="stat rv"><span class="v">100–110</span><span class="k">PPO, same GPU, data and time</span></div>
+      <div class="stat rv"><span class="v">15 min</span><span class="k">of training, every policy</span></div>
+      <div class="stat rv"><span class="v">1–3</span><span class="k">InstantGMT falls / 198</span></div>
+      <div class="stat rv"><span class="v">11–14</span><span class="k">SuperMimic</span></div>
+      <div class="stat rv"><span class="v">100–110</span><span class="k">PPO</span></div>
     </div>
-    <p class="fnote mt-note rv">Motions: 100STYLE (Mason et al. 2022, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), retargeted to the G1. G1 model: Unitree Robotics (BSD-3-Clause).</p>
+    <p class="fnote mt-note rv">Motions: 100STYLE (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). G1 model: Unitree Robotics (BSD-3-Clause).</p>
   </div>
 </section>
 
@@ -156,7 +155,7 @@
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">Speed</p>
     <h2 class="h2 rv">Same data. Same GPU.<br>A fraction of the time.</h2>
-    <p class="lede rv">Same 22.6&nbsp;h motion library, same RTX&nbsp;5090, same evaluation. <b>After 15 minutes, InstantGMT tracks more accurately than SuperMimic after 3 hours</b>, and falls far less than PPO after 12.</p>
+    <p class="lede rv"><b>After 15 minutes, InstantGMT tracks better than SuperMimic after 3 hours.</b></p>
   </div>
   <div class="wrap-mid">
     <figure class="spd rv" id="speedChart">
@@ -168,12 +167,12 @@
       <details class="spd-table"><summary>Show the numbers</summary></details>
     </figure>
     <div class="stats">
-      <div class="stat rv"><span class="v">15 min</span><span class="k">InstantGMT reaches 3.7&nbsp;cm body error, below SuperMimic after 3&nbsp;h (4.4&nbsp;cm)</span></div>
-      <div class="stat rv"><span class="v">0–1</span><span class="k">InstantGMT falls after 3&nbsp;h; SuperMimic 12–19</span></div>
-      <div class="stat rv"><span class="v">19–24</span><span class="k">PPO falls after 12&nbsp;h, four times the budget</span></div>
-      <div class="stat rv"><span class="v">1.5×</span><span class="k">policy updates per second vs. SuperMimic (4.2 vs. 2.8, same GPU)</span></div>
+      <div class="stat rv"><span class="v">15 min</span><span class="k">to 3.7&nbsp;cm error; SuperMimic 4.4&nbsp;cm at 3&nbsp;h</span></div>
+      <div class="stat rv"><span class="v">0–1</span><span class="k">falls at 3&nbsp;h; SuperMimic 12–19</span></div>
+      <div class="stat rv"><span class="v">19–24</span><span class="k">PPO falls at 12&nbsp;h</span></div>
+      <div class="stat rv"><span class="v">1.5×</span><span class="k">updates per second</span></div>
     </div>
-    <p class="fnote rv">Paper, Table 1: 198 held-out motions on a hardware-calibrated G1 model, method-neutral evaluation; same 22.6&nbsp;h library and the same RTX&nbsp;5090 for every method. The checkpoints were written every 15 minutes, and the time points were fixed before the runs. Falls: the line is the mean over seeds (three, PPO two) and the whisker spans the best and worst seed. Body error: as reported in the paper (PPO seed 0). Trained with InstantGMT's randomization, SuperMimic reaches 3.3&nbsp;cm after 3&nbsp;h, close to InstantGMT's 3.1&nbsp;cm. After 3&nbsp;h, InstantGMT's advantages are smoother PD targets, robustness to pushes and its much faster early learning.</p>
+    <p class="fnote rv">198 held-out motions, calibrated G1, same 22.6&nbsp;h library and GPU. Line: mean over seeds; whisker: best and worst. With our randomization, SuperMimic reaches 3.3&nbsp;cm at 3&nbsp;h (InstantGMT 3.1&nbsp;cm).</p>
   </div>
 </section>
 
@@ -182,7 +181,7 @@
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">Method</p>
     <h2 class="h2 rv">One loop. Nothing wasted.</h2>
-    <p class="lede rv">InstantGMT keeps SuperMimic's loop: a learned world model and analytic policy gradients through it. <b>It changes how the loop runs, not what it learns.</b></p>
+    <p class="lede rv">SuperMimic's world-model loop, run faster. <b>Same policy.</b></p>
   </div>
   <div class="wrap-mid">
     <div class="loop rv">
@@ -215,12 +214,12 @@
 
   <div class="wrap" style="margin-top:56px">
     <div class="cards c3">
-      <article class="card rv"><span class="no">01</span><h3>An averaged policy</h3><p>The policy we evaluate is an exponential moving average of the trained one. Less noise between checkpoints, earlier good checkpoints.</p></article>
-      <article class="card rv"><span class="no">02</span><h3>Muon</h3><p>Orthogonalized updates for the hidden layers of the world model and the policy. Same learning-rate schedule.</p></article>
-      <article class="card rv"><span class="no">03</span><h3>No host syncs</h3><p>Guards, metrics and timers stay on the GPU, so the CPU never waits for it inside an iteration.</p></article>
-      <article class="card rv"><span class="no">04</span><h3>One graph per step</h3><p>The parallel-ankle closure no longer breaks the compiled world-model step. Each update replays as a CUDA graph.</p></article>
-      <article class="card rv"><span class="no">05</span><h3>Read each motion once</h3><p>The reference windows of a rollout overlap. One gather per rollout from the host-side library replaces ten.</p></article>
-      <article class="card rv"><span class="no">06</span><h3>The same policy</h3><p>Network, observations, actions and rewards are unchanged. The checkpoint replaces one trained the usual way, with nothing else to change.</p></article>
+      <article class="card rv"><span class="no">01</span><h3>An averaged policy</h3><p>Evaluate an EMA of the weights.</p></article>
+      <article class="card rv"><span class="no">02</span><h3>Muon</h3><p>Orthogonalized updates.</p></article>
+      <article class="card rv"><span class="no">03</span><h3>No host syncs</h3><p>The CPU never waits.</p></article>
+      <article class="card rv"><span class="no">04</span><h3>One graph per step</h3><p>Every update is a CUDA graph.</p></article>
+      <article class="card rv"><span class="no">05</span><h3>Read each motion once</h3><p>One gather per rollout, not ten.</p></article>
+      <article class="card rv"><span class="no">06</span><h3>The same policy</h3><p>Network and rewards unchanged.</p></article>
     </div>
   </div>
 </section>
@@ -230,55 +229,55 @@
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">In simulation</p>
     <h2 class="h2 rv">One policy, many skills.</h2>
-    <p class="lede rv">The same InstantGMT policy, after 15 minutes of training, tracking reference motions in MuJoCo on the calibrated G1 model: the physics of the evaluation, rendered in Blender. Motions from 100STYLE (training set) and from our own VR teleoperation recordings; no falls in any clip.</p>
+    <p class="lede rv">15 minutes of training. MuJoCo physics, rendered in Blender.</p>
   </div>
   <div class="wrap">
     <div class="vgrid c3">
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/dance.mp4?v=1" poster="media/sim/dance.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 dances a Morris dance step"></video><figcaption class="vcap"><b>Dance.</b> Morris dancing (100STYLE).</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/spin.mp4?v=1" poster="media/sim/spin.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 walks while spinning around"></video><figcaption class="vcap"><b>Spin.</b> Spinning on the spot while walking (100STYLE).</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/boxing.mp4?v=1" poster="media/sim/boxing.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 throws punches while stepping forward"></video><figcaption class="vcap"><b>Boxing.</b> Punching while stepping forward (100STYLE).</figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/dance.mp4?v=1" poster="media/sim/dance.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 dances a Morris dance step"></video><figcaption class="vcap"><b>Dance</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/spin.mp4?v=1" poster="media/sim/spin.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 walks while spinning around"></video><figcaption class="vcap"><b>Spin</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/boxing.mp4?v=1" poster="media/sim/boxing.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 throws punches while stepping forward"></video><figcaption class="vcap"><b>Boxing</b></figcaption></figure>
     </div>
     <div class="vgrid c4" style="margin-top:14px">
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/kick.mp4?v=1" poster="media/sim/kick.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 kicks while walking"></video><figcaption class="vcap"><b>Kick.</b> Kicking while walking (100STYLE).</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/run.mp4?v=1" poster="media/sim/run.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 runs"></video><figcaption class="vcap"><b>Run.</b> Running (100STYLE).</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/jump.mp4?v=1" poster="media/sim/jump.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 jumps forward with both feet"></video><figcaption class="vcap"><b>Jump.</b> Two-footed jumps (100STYLE).</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/ground.mp4?v=1" poster="media/sim/ground.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 crouches down to the floor and stands back up"></video><figcaption class="vcap"><b>Ground.</b> Crouching low, then standing up (our VR recording).</figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/kick.mp4?v=1" poster="media/sim/kick.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 kicks while walking"></video><figcaption class="vcap"><b>Kick</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/run.mp4?v=1" poster="media/sim/run.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 runs"></video><figcaption class="vcap"><b>Run</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/jump.mp4?v=1" poster="media/sim/jump.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 jumps forward with both feet"></video><figcaption class="vcap"><b>Jump</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/sim/ground.mp4?v=1" poster="media/sim/ground.jpg?v=1" muted loop playsinline preload="none" aria-label="The simulated G1 crouches down to the floor and stands back up"></video><figcaption class="vcap"><b>Ground</b></figcaption></figure>
     </div>
   </div>
   <div class="wrap-copy story-head" style="margin-top:56px">
     <p class="eyebrow rv">A second humanoid</p>
-    <p class="lede rv" style="margin-top:0">InstantGMT on a 1.6 m humanoid with 27 actuated joints and closed-loop parallel ankles: the policy drives the ankle motors, and the linkage is simulated in MuJoCo. This policy was trained longer than the G1 policies above. 100STYLE motions; no falls in any clip.</p>
+    <p class="lede rv" style="margin-top:0">1.6&nbsp;m, 27 joints, parallel ankles.</p>
   </div>
   <div class="wrap">
     <div class="vgrid c4">
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/boxing.mp4?v=1" poster="media/m2/boxing.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid throws punches while turning"></video><figcaption class="vcap"><b>Boxing.</b> Punches and turns.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/karate.mp4?v=1" poster="media/m2/karate.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid makes karate chops while stepping"></video><figcaption class="vcap"><b>Karate.</b> Chops while stepping.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/kick.mp4?v=1" poster="media/m2/kick.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid kicks"></video><figcaption class="vcap"><b>Kick.</b> Kicks and turns.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/spin.mp4?v=1" poster="media/m2/spin.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid spins on the spot"></video><figcaption class="vcap"><b>Spin.</b> Spinning on the spot.</figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/boxing.mp4?v=1" poster="media/m2/boxing.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid throws punches while turning"></video><figcaption class="vcap"><b>Boxing</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/karate.mp4?v=1" poster="media/m2/karate.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid makes karate chops while stepping"></video><figcaption class="vcap"><b>Karate</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/kick.mp4?v=1" poster="media/m2/kick.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid kicks"></video><figcaption class="vcap"><b>Kick</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/spin.mp4?v=1" poster="media/m2/spin.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid spins on the spot"></video><figcaption class="vcap"><b>Spin</b></figcaption></figure>
     </div>
     <div class="vgrid c4" style="margin-top:14px">
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/jump.mp4?v=1" poster="media/m2/jump.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid jumps with both feet"></video><figcaption class="vcap"><b>Jump.</b> Two-footed jumps.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/highknees.mp4?v=1" poster="media/m2/highknees.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid runs sideways with high knees"></video><figcaption class="vcap"><b>High knees.</b> Running sideways, knees high.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/airplane.mp4?v=1" poster="media/m2/airplane.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid walks and turns with its arms out like wings"></video><figcaption class="vcap"><b>Airplane.</b> Arms out like wings.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/dance.mp4?v=1" poster="media/m2/dance.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid dances a Morris dance step"></video><figcaption class="vcap"><b>Dance.</b> Morris dancing.</figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/jump.mp4?v=1" poster="media/m2/jump.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid jumps with both feet"></video><figcaption class="vcap"><b>Jump</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/highknees.mp4?v=1" poster="media/m2/highknees.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid runs sideways with high knees"></video><figcaption class="vcap"><b>High knees</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/airplane.mp4?v=1" poster="media/m2/airplane.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid walks and turns with its arms out like wings"></video><figcaption class="vcap"><b>Airplane</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/m2/dance.mp4?v=1" poster="media/m2/dance.jpg?v=1" muted loop playsinline preload="none" aria-label="The second simulated humanoid dances a Morris dance step"></video><figcaption class="vcap"><b>Dance</b></figcaption></figure>
     </div>
   </div>
   <div class="wrap-copy story-head" style="margin-top:56px">
     <p class="eyebrow rv">A smaller humanoid</p>
-    <p class="lede rv" style="margin-top:0">InstantGMT on a 1.2 m humanoid with 23 actuated joints, also with closed-loop parallel ankles. This policy was also trained longer than the G1 policies above. The same 100STYLE motions, scaled down to the smaller body; no falls in any clip.</p>
+    <p class="lede rv" style="margin-top:0">1.2&nbsp;m, 23 joints, parallel ankles.</p>
   </div>
   <div class="wrap">
     <div class="vgrid c4">
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/boxing.mp4?v=1" poster="media/mini/boxing.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid throws punches while turning"></video><figcaption class="vcap"><b>Boxing.</b> Punches and turns.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/karate.mp4?v=1" poster="media/mini/karate.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid makes karate chops while stepping"></video><figcaption class="vcap"><b>Karate.</b> Chops while stepping.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/kick.mp4?v=1" poster="media/mini/kick.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid kicks"></video><figcaption class="vcap"><b>Kick.</b> Kicks and turns.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/spin.mp4?v=1" poster="media/mini/spin.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid spins on the spot"></video><figcaption class="vcap"><b>Spin.</b> Spinning on the spot.</figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/boxing.mp4?v=1" poster="media/mini/boxing.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid throws punches while turning"></video><figcaption class="vcap"><b>Boxing</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/karate.mp4?v=1" poster="media/mini/karate.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid makes karate chops while stepping"></video><figcaption class="vcap"><b>Karate</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/kick.mp4?v=1" poster="media/mini/kick.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid kicks"></video><figcaption class="vcap"><b>Kick</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/spin.mp4?v=1" poster="media/mini/spin.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid spins on the spot"></video><figcaption class="vcap"><b>Spin</b></figcaption></figure>
     </div>
     <div class="vgrid c4" style="margin-top:14px">
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/jump.mp4?v=1" poster="media/mini/jump.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid jumps with both feet"></video><figcaption class="vcap"><b>Jump.</b> Two-footed jumps.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/highknees.mp4?v=1" poster="media/mini/highknees.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid runs sideways with high knees"></video><figcaption class="vcap"><b>High knees.</b> Running sideways, knees high.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/airplane.mp4?v=1" poster="media/mini/airplane.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid walks and turns with its arms out like wings"></video><figcaption class="vcap"><b>Airplane.</b> Arms out like wings.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/dance.mp4?v=1" poster="media/mini/dance.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid dances a Morris dance step"></video><figcaption class="vcap"><b>Dance.</b> Morris dancing.</figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/jump.mp4?v=1" poster="media/mini/jump.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid jumps with both feet"></video><figcaption class="vcap"><b>Jump</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/highknees.mp4?v=1" poster="media/mini/highknees.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid runs sideways with high knees"></video><figcaption class="vcap"><b>High knees</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/airplane.mp4?v=1" poster="media/mini/airplane.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid walks and turns with its arms out like wings"></video><figcaption class="vcap"><b>Airplane</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/mini/dance.mp4?v=1" poster="media/mini/dance.jpg?v=1" muted loop playsinline preload="none" aria-label="The smaller simulated humanoid dances a Morris dance step"></video><figcaption class="vcap"><b>Dance</b></figcaption></figure>
     </div>
   </div>
 </section>
@@ -288,34 +287,17 @@
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">Deployment</p>
     <h2 class="h2 rv">From one GPU to the robot.</h2>
-    <p class="lede rv">On hardware, with live VR teleoperation: the operator moves, the robot follows. Every clip is real time, uncut within the clip, with the operators' faces blurred. In the two-robot clips, both robots run InstantGMT.</p>
+    <p class="lede rv">Live VR teleoperation. Real time, uncut.</p>
   </div>
   <div class="wrap">
     <div class="vgrid c3">
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/spar.mp4?v=6" poster="media/real/spar.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots, both running InstantGMT, spar, each following an operator in VR"></video><figcaption class="vcap"><b>Sparring, live.</b> Two operators in VR, two robots, both running InstantGMT.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/ground_kneel.mp4?v=6" poster="media/real/ground_kneel.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots squat and kneel on the floor"></video><figcaption class="vcap"><b>Down to one knee.</b> Squats and kneeling, both robots on InstantGMT.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/floor_and_up.mp4?v=6" poster="media/real/floor_and_up.jpg?v=6" muted loop playsinline preload="none" aria-label="The robot lies down on the floor and stands back up with the operator"></video><figcaption class="vcap"><b>To the floor and back.</b> Lying down and getting up with the operator.</figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/spar.mp4?v=6" poster="media/real/spar.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots, both running InstantGMT, spar, each following an operator in VR"></video><figcaption class="vcap"><b>Sparring</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/ground_kneel.mp4?v=6" poster="media/real/ground_kneel.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots squat and kneel on the floor"></video><figcaption class="vcap"><b>Kneeling</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/floor_and_up.mp4?v=6" poster="media/real/floor_and_up.jpg?v=6" muted loop playsinline preload="none" aria-label="The robot lies down on the floor and stands back up with the operator"></video><figcaption class="vcap"><b>To the floor and back</b></figcaption></figure>
     </div>
     <div class="vgrid c2" style="margin-top:14px">
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/box_two_robots.mp4?v=6" poster="media/real/box_two_robots.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots carry one box together"></video><figcaption class="vcap"><b>Together.</b> Two robots, both running InstantGMT, carry one box.</figcaption></figure>
-      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/soccer_two_robots.mp4?v=6" poster="media/real/soccer_two_robots.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots dribble and pass a ball"></video><figcaption class="vcap"><b>Footwork.</b> Dribbling and passing, both robots on InstantGMT.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="sec band" id="faq">
-  <div class="wrap">
-    <h2 class="h2 center rv">Questions? Answers.</h2>
-    <div class="faq" id="faqList">
-      <details><summary>What is general motion tracking?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>One policy that follows any reference motion, not a fixed set of clips. Here the reference streams live from a VR headset.</p></div></details>
-      <details><summary>Does InstantGMT change what the policy learns?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>No. Rewards, observations, network and robot interface are those of the GMT baseline it is compared with. <b>InstantGMT changes the optimizer and how the training loop runs.</b></p></div></details>
-      <details><summary>Is the comparison fair?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Same motion library, same GPU model, same evaluation. Details with the paper.</p></div></details>
-      <details><summary>Has it run on hardware?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Yes. Every clip in <a href="#deploy">Deployment</a> is a real robot under live VR teleoperation, running an InstantGMT policy. Quantitative real-robot results come with the paper.</p></div></details>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/box_two_robots.mp4?v=6" poster="media/real/box_two_robots.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots carry one box together"></video><figcaption class="vcap"><b>Carrying together</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/soccer_two_robots.mp4?v=6" poster="media/real/soccer_two_robots.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots dribble and pass a ball"></video><figcaption class="vcap"><b>Footwork</b></figcaption></figure>
     </div>
   </div>
 </section>
