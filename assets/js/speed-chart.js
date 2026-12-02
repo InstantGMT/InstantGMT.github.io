@@ -1,18 +1,22 @@
-/* "Same data. Same GPU." chart: falls on the 198 held-out motions and body error against training time, for the
-   four methods of the paper's comparison (Table 1; calibrated G1, method-neutral evaluation). Falls: mean over
-   seeds (line) and the seed range (whisker). Body error: as in the paper's table. Two panels, one y-axis each. */
+/* "Same data. Same GPU." chart: falls on the 198 held-out motions, body error and PD-target jerk against training
+   time, for the four methods of the paper's comparison (Table I, D_mocap; SuperMimic with the teleop goal). Falls:
+   mean over 3 seeds (line) and the seed range (whisker). Body error and jerk: mean over seeds. One panel per metric. */
 
-const T = [0.25, 1, 3, 12];  // hours
-const TLAB = ["15 min", "1 h", "3 h", "12 h"];
+const T = [0.25, 1, 3, 6, 12];  // hours
+const TLAB = ["15 min", "1 h", "3 h", "6 h", "12 h"];
 const SERIES = [
   { k: "igmt", name: "InstantGMT", cls: "s1",
-    falls: { 0.25: [2, 1, 3], 1: [1, 1, 1], 3: [0, 1, 0] }, body: { 0.25: 3.7, 1: 3.3, 3: 3.1 } },
+    falls: { 0.25: [1, 1, 1], 1: [3, 1, 0], 3: [0, 2, 0], 6: [2, 0, 1], 12: [1, 0, 0] },
+    body: { 0.25: 3.7, 1: 3.3, 3: 3.0, 6: 2.9, 12: 3.5 }, jerk: { 0.25: 4.1, 1: 4.0, 3: 4.0, 6: 4.0, 12: 4.9 } },
   { k: "smt", name: "SuperMimic", cls: "s2",
-    falls: { 0.25: [11, 14, 12], 1: [13, 16, 9], 3: [12, 12, 19] }, body: { 0.25: 4.8, 1: 4.3, 3: 4.4 } },
+    falls: { 0.25: [11, 14, 12], 1: [13, 16, 9], 3: [12, 12, 19] },
+    body: { 0.25: 4.8, 1: 4.3, 3: 4.4 }, jerk: { 0.25: 10.8, 1: 10.8, 3: 9.9 } },
   { k: "smtdr", name: "SuperMimic + our DR", cls: "s3",
-    falls: { 0.25: [1, 1, 17], 1: [3, 4, 0], 3: [4, 5, 1] }, body: { 0.25: 5.1, 1: 3.5, 3: 3.3 } },
+    falls: { 0.25: [1, 1, 17], 1: [3, 4, 0], 3: [4, 5, 1], 6: [5, 4, 7], 12: [4, 3, 3] },
+    body: { 0.25: 5.1, 1: 3.5, 3: 3.3, 6: 3.1, 12: 2.9 }, jerk: { 0.25: 17.1, 1: 9.3, 3: 8.4, 6: 8.6, 12: 8.1 } },
   { k: "ppo", name: "PPO", cls: "s4", dash: true,
-    falls: { 0.25: [110, 100], 1: [42, 39], 3: [23, 34], 12: [24, 19] }, body: { 0.25: 7.2, 1: 6.3, 3: 5.4, 12: 5.0 } },
+    falls: { 0.25: [110, 100, 103], 1: [42, 39, 46], 3: [23, 34, 27] },
+    body: { 0.25: 7.3, 1: 6.3, 3: 5.6 }, jerk: { 0.25: 12.1, 1: 12.8, 3: 13.4 } },
 ];
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 const NS = "http://www.w3.org/2000/svg";
@@ -26,15 +30,18 @@ const el = (tag, attrs = {}, parent) => {
 const PANELS = [
   { key: "falls", title: "Falls on 198 held-out motions", unit: "", log: true, ticks: [0, 1, 3, 10, 30, 100], max: 130,
     value: (s, t) => s.falls[t] ? mean(s.falls[t]) : null, range: (s, t) => s.falls[t] ? [Math.min(...s.falls[t]), Math.max(...s.falls[t])] : null,
-    fmt: (s, t) => { const f = s.falls[t]; return f.length > 1 ? `${f.join(" / ")}` : String(f[0]); }, note: "per seed" },
-  { key: "body", title: "Body tracking error (cm)", unit: " cm", log: false, ticks: [3, 4, 5, 6, 7], min: 2.8, max: 7.6,
+    fmt: (s, t) => mean(s.falls[t]).toFixed(1) + "  (" + s.falls[t].join(" / ") + ")", note: "mean (per seed)" },
+  { key: "body", title: "Body tracking error (cm)", unit: " cm", log: false, ticks: [3, 4, 5, 6, 7], min: 2.6, max: 7.6,
     value: (s, t) => s.body[t] ?? null, range: () => null, fmt: (s, t) => s.body[t].toFixed(1) + " cm", note: "" },
+  { key: "jerk", title: "PD-target jerk (× reference)", unit: "×", log: false, ticks: [0, 5, 10, 15], min: 0, max: 18,
+    value: (s, t) => s.jerk[t] ?? null, range: () => null, fmt: (s, t) => s.jerk[t].toFixed(1) + "×", note: "" },
 ];
 
 function draw(host, P, tip) {
   // drawn at the panel's real width, so the text stays at its CSS size on phones too
   const W = Math.round(Math.min(Math.max(host.clientWidth || 520, 300), 640)), H = W < 420 ? 240 : 300;
-  const m = { l: 34, r: W < 420 ? 118 : 128, t: 16, b: 34 };
+  const lab = W >= 440;  // direct labels at the line ends only when the panel is wide enough; the legend covers the rest
+  const m = { l: 34, r: lab ? 128 : 14, t: 16, b: 34 };
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": P.title + " against training time" });
   const lx = (t) => Math.log2(t), x0 = lx(T[0]), x1 = lx(T[T.length - 1]);
   const X = (t) => m.l + (lx(t) - x0) / (x1 - x0) * (W - m.l - m.r);
@@ -69,6 +76,7 @@ function draw(host, P, tip) {
   ends.sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
   for (const e of ends) {
+    if (!lab) break;
     const tx = el("text", { x: X(T[T.length - 1]) + 12, y: e.y + 4, class: "spd-lab" }, svg);
     tx.textContent = e.s.name;
   }
@@ -120,7 +128,7 @@ function table(root) {
   if (!det) return;
   const tb = document.createElement("table");
   const hr = tb.createTHead().insertRow();
-  for (const h of ["Method", ...TLAB.map((l) => "Falls, " + l), ...TLAB.map((l) => "Body error, " + l)]) {
+  for (const h of ["Method", ...TLAB.map((l) => "Falls, " + l), ...TLAB.map((l) => "Body (cm), " + l), ...TLAB.map((l) => "Jerk, " + l)]) {
     const th = document.createElement("th"); th.textContent = h; hr.appendChild(th);
   }
   const body = tb.createTBody();
@@ -129,6 +137,7 @@ function table(root) {
     r.insertCell().textContent = s.name;
     for (const t of T) r.insertCell().textContent = s.falls[t] ? s.falls[t].join(" / ") : "—";
     for (const t of T) r.insertCell().textContent = s.body[t] != null ? s.body[t].toFixed(1) : "—";
+    for (const t of T) r.insertCell().textContent = s.jerk[t] != null ? s.jerk[t].toFixed(1) + "×" : "—";
   }
   det.appendChild(tb);
 }

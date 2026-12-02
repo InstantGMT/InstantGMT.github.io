@@ -4,16 +4,17 @@
    code, teleop goal) and mjlab PPO. The panels replay the policies' own MuJoCo rollouts, recorded offline on one
    route through the tree with the push test on (assets/replay: the robots' states every 0.02 s, the route, the
    pushes; no policy is shipped). The tree follows the recorded route. Until the recording has loaded (or without
-   it), the panels replay the references and fall at the measured rates (paper, Table 1). */
+   it), the panels replay the references and fall at the measured rates (paper, Table I). Colors come from the
+   --mt-* custom properties on #mtree3 (assets/css/site.css), so the scene follows the page theme. */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-/* falls on 198 held-out clips, per seed (paper Table 1, calibrated model) */
+/* falls on 198 held-out clips, per seed (paper Table I, D_mocap; SuperMimic with the teleop goal) */
 const N_CLIPS = 198;
 const FALLS = {
-  igmt: { 0.25: [2, 1, 3], 1: [1, 1, 1], 3: [0, 1, 0] },
+  igmt: { 0.25: [1, 1, 1], 1: [3, 1, 0], 3: [0, 2, 0] },
   smt: { 0.25: [11, 14, 12], 1: [13, 16, 9], 3: [12, 12, 19] },
-  ppo: { 0.25: [110, 100], 1: [42, 39], 3: [23, 34], 12: [24, 19] },
+  ppo: { 0.25: [110, 100, 103], 1: [42, 39, 46], 3: [23, 34, 27] },
 };
 const MODES = { "0.25": { igmt: 0.25, smt: 0.25, ppo: 0.25 } };  // every policy after 15 min of training
 const REPLAY = { base: "assets/replay/" };
@@ -136,10 +137,12 @@ async function init(host) {
   renderer.shadowMap.type = THREE.VSMShadowMap;  // blurred, soft-edged shadows
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setScissorTest(true);
-  const BG = 0x18222f;
+  // palette from CSS (--mt-* on #mtree3); re-read when the theme changes
+  const css = (n, d) => { const v = getComputedStyle(host).getPropertyValue(n).trim(); return new THREE.Color(v || d); };
+  const BG = css("--mt-bg", "#f7f9fc");
   renderer.setClearColor(BG, 1);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(BG, 6.5, 18);
+  scene.fog = new THREE.Fog(BG.clone(), 6.5, 18);
   const world = new THREE.Group();
   world.rotation.x = -Math.PI / 2;  // MuJoCo z-up inside, three y-up outside
   scene.add(world);
@@ -147,7 +150,8 @@ async function init(host) {
   // onto that panel's simulated robot, so the robot itself is drawn exactly where MuJoCo puts it
   const refGroup = new THREE.Group();
   world.add(refGroup);
-  scene.add(new THREE.HemisphereLight(0xe8f0ff, 0x223042, 1.8));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xdbe3ec, 1.8);
+  scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 2.8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -155,15 +159,20 @@ async function init(host) {
   sun.shadow.bias = -0.0003;
   sun.shadow.radius = 9; sun.shadow.blurSamples = 20;
   scene.add(sun, sun.target);
-  const rim = new THREE.DirectionalLight(0x7fc8ff, 1.5);
+  const rim = new THREE.DirectionalLight(0xdce9fb, 1.2);
   scene.add(rim, rim.target);
   const fill = new THREE.DirectionalLight(0xffffff, 0.9);  // from the camera, so the side facing the viewer is lit
   scene.add(fill, fill.target);
-  const grid = new THREE.GridHelper(60, 120, 0x4a5f7a, 0x33445a);
-  grid.material.transparent = true; grid.material.opacity = 0.6;
-  scene.add(grid);
+  let grid = null;
+  function makeGrid() {
+    if (grid) { grid.removeFromParent(); grid.geometry.dispose(); grid.material.dispose(); }
+    grid = new THREE.GridHelper(60, 120, css("--mt-grid", "#d5dee8"), css("--mt-grid2", "#e4eaf1"));
+    grid.material.transparent = true; grid.material.opacity = 0.45;
+    scene.add(grid);
+  }
+  makeGrid();
   // a lit floor that takes the shadows and fades into the fog, so the robots stand on something
-  const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x243246, roughness: 0.92, metalness: 0 }));
+  const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0xeaf0f6, roughness: 0.95, metalness: 0 }));
   shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.position.y = -0.002; shadowPlane.receiveShadow = true;
   scene.add(shadowPlane);
 
@@ -181,7 +190,7 @@ async function init(host) {
 
   /* ---------- ghosts (x-ray) ---------- */
   const ROBOT = new THREE.Vector3();  // live pelvis in scene coordinates, shared by all ghost materials
-  const U_RN = { value: new THREE.Vector2() }, U_RD = { value: 6 }, U_ASP = { value: 1.5 };  // robot on screen (per panel)
+  const U_RN = { value: new THREE.Vector2() }, U_RD = { value: 6 }, U_ASP = { value: 1.5 }, U_GA = { value: 0.55 };  // U_GA: ghost alpha (theme)  // robot on screen (per panel)
   const ghostVS = `
     varying vec3 vN; varying vec3 vV; varying float vD; varying vec3 vW; varying vec4 vC;
     void main(){
@@ -192,7 +201,7 @@ async function init(host) {
     }`;
   const ghostFS = `
     uniform vec3 uColor; uniform float uOpacity; uniform float uNear; uniform float uFar; uniform vec3 uRobot;
-    uniform vec2 uRN; uniform float uRD; uniform float uAsp; uniform float uKeep;
+    uniform vec2 uRN; uniform float uRD; uniform float uAsp; uniform float uKeep; uniform float uGA;
     varying vec3 vN; varying vec3 vV; varying float vD; varying vec3 vW; varying vec4 vC;
     void main(){
       float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
@@ -203,13 +212,13 @@ async function init(host) {
       vec2 nd = vC.xy / vC.w - uRN;
       float e = length(vec2(nd.x * uAsp * uRD / 0.9, nd.y * uRD / 2.4));
       float front = uKeep > 0.5 || vD >= uRD - 0.3 ? 1.0 : 0.12 + 0.88 * smoothstep(0.8, 1.35, e);
-      gl_FragColor = vec4(uColor * glow * uOpacity * fog * clear * front, 1.0);
+      gl_FragColor = vec4(uColor, clamp(uGA * glow * uOpacity * fog * clear * front, 0.0, 1.0));
     }`;
   function ghostMaterial(keep = 0) {
     return new THREE.ShaderMaterial({
-      uniforms: { uColor: { value: new THREE.Color(0xffffff) }, uOpacity: { value: 0 }, uNear: { value: 6 }, uFar: { value: 17 }, uRobot: { value: ROBOT }, uRN: U_RN, uRD: U_RD, uAsp: U_ASP, uKeep: { value: keep } },
+      uniforms: { uColor: { value: new THREE.Color(0xffffff) }, uOpacity: { value: 0 }, uNear: { value: 6 }, uFar: { value: 17 }, uRobot: { value: ROBOT }, uRN: U_RN, uRD: U_RD, uAsp: U_ASP, uGA: U_GA, uKeep: { value: keep } },
       vertexShader: ghostVS, fragmentShader: ghostFS,
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      transparent: true, depthWrite: false, blending: THREE.NormalBlending,
     });
   }
   const loCounts = LO.map((g) => [g.attributes.position.count, g.index.count]);
@@ -257,7 +266,12 @@ async function init(host) {
     if (!out.length || out[out.length - 1] < SEG_T - 0.6) out.push(SEG_T);
     return out.slice(-5);
   });
-  const COL_PAST = new THREE.Color(0xdbe7f6), COL_AHEAD = new THREE.Color(0x58c8ff), COL_HOT = new THREE.Color(0x9fe2ff), COL_FALL = new THREE.Color(0xff5a5f);
+  const COL_PAST = new THREE.Color(), COL_AHEAD = new THREE.Color(), COL_HOT = new THREE.Color(), COL_FALL = new THREE.Color(), COL_TRAIL = new THREE.Color();
+  function readCols() {
+    COL_PAST.copy(css("--mt-past", "#9aa8b9")); COL_AHEAD.copy(css("--mt-ahead", "#93b6e2")); COL_HOT.copy(css("--mt-hot", "#5a8bc6"));
+    COL_FALL.copy(css("--mt-fall", "#e2a2a2")); COL_TRAIL.copy(css("--mt-trail", "#8494a8"));
+  }
+  readCols();
   const nodes = new Set();
   function makeNode(seg, parent, ti = -1) {
     let ox = 0, oy = 0, yaw = 0;
@@ -279,7 +293,7 @@ async function init(host) {
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
-    const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }));
     l.renderOrder = 1;
     refGroup.add(l);
     return l;
@@ -360,9 +374,9 @@ async function init(host) {
       P.hours = h;
       P.rate = f.reduce((a, b) => a + b, 0) / f.length / N_CLIPS;
       P.ui.time.textContent = fmtH(h) + " of training";
-      const lo = Math.min(...f), hi = Math.max(...f);
-      P.ui.falls.textContent = lo === hi ? String(lo) : lo + "–" + hi;
-      P.ui.seeds.textContent = f.length > 1 ? f.length + " seeds: " + f.join(" · ") : "1 seed";
+      const avg = f.reduce((a, b) => a + b, 0) / f.length;
+      P.ui.falls.textContent = avg.toFixed(1);
+      P.ui.seeds.textContent = f.length > 1 ? "mean of " + f.length + " seeds: " + f.join(" · ") : "1 seed";
     }
     if (!running) render(0);
   }
@@ -408,7 +422,7 @@ async function init(host) {
   const liveStats = { motions: 0, pushes: 0 };
   // the target: the reference pose being tracked, drawn as a green x-ray figure over each robot
   const tgtMat = ghostMaterial(1);
-  tgtMat.uniforms.uColor.value.set(0x4ade80);
+  tgtMat.uniforms.uColor.value.copy(css("--mt-tgt", "#86c3a0"));
   const tgtMeshes = geoms.map((g) => {
     const m = new THREE.Mesh(LO[g.mesh], tgtMat);
     m.matrixAutoUpdate = false; m.renderOrder = 3; m.visible = false;
@@ -419,9 +433,26 @@ async function init(host) {
   // pushes (recorded): the paper's push test, 240 N for 0.2 s every 3 s, direction turning by the golden angle
   let arrowT = 0;
   const pushDir = new THREE.Vector2();
-  const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 0.75, 0x4ade80, 0.2, 0.12);
+  const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 0.75, css("--mt-tgt", "#86c3a0"), 0.2, 0.12);
   arrow.visible = false; arrow.renderOrder = 4;
   world.add(arrow);
+  // theme: every scene color comes from the --mt-* properties; re-read them when the page theme flips
+  function applyTheme(redraw) {
+    BG.copy(css("--mt-bg", "#f7f9fc"));
+    renderer.setClearColor(BG, 1); scene.fog.color.copy(BG);
+    hemi.color.copy(css("--mt-sky", "#ffffff")); hemi.groundColor.copy(css("--mt-ground", "#dbe3ec"));
+    rim.color.copy(css("--mt-rim", "#dce9fb"));
+    shadowPlane.material.color.copy(css("--mt-floor", "#eaf0f6"));
+    makeGrid(); readCols();
+    U_GA.value = parseFloat(getComputedStyle(host).getPropertyValue("--mt-ghost")) || 0.55;
+    tgtMat.uniforms.uColor.value.copy(css("--mt-tgt", "#86c3a0"));
+    arrow.setColor(css("--mt-tgt", "#86c3a0"));
+    if (redraw && !running) render(0);
+  }
+  applyTheme(false);
+  const reTheme = () => requestAnimationFrame(() => applyTheme(true));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", reTheme);
+  new MutationObserver(reTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   const pushBtn = host.querySelector(".mt3-push");
   if (pushBtn) pushBtn.hidden = true;
   const pushAt = new Map(REC ? REC.pushes.map(([k, a]) => [k, a]) : []);
@@ -437,7 +468,7 @@ async function init(host) {
     P.trailPos = new Float32Array(TRAIL_N * 3); P.trailCol = new Float32Array(TRAIL_N * 3);
     P.trailLine = new THREE.Line(new THREE.BufferGeometry()
         .setAttribute("position", new THREE.BufferAttribute(P.trailPos, 3)).setAttribute("color", new THREE.BufferAttribute(P.trailCol, 3)),
-      new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
     P.trailLine.frustumCulled = false; P.trailLine.renderOrder = 1; P.trailLine.visible = false;
     world.add(P.trailLine);
   }
@@ -550,7 +581,7 @@ async function init(host) {
     P.trailCount = Math.min(P.trailCount + 1, TRAIL_N);
     for (let i = 0; i < P.trailCount; i++) {
       const b = 0.9 * (i / P.trailCount) ** 1.5;
-      col[3 * i] = 0.86 * b; col[3 * i + 1] = 0.9 * b; col[3 * i + 2] = 0.96 * b;
+      col[3 * i] = BG.r + (COL_TRAIL.r - BG.r) * b; col[3 * i + 1] = BG.g + (COL_TRAIL.g - BG.g) * b; col[3 * i + 2] = BG.b + (COL_TRAIL.b - BG.b) * b;
     }
     const g = P.trailLine.geometry;
     g.setDrawRange(0, P.trailCount);

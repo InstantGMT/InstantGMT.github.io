@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>InstantGMT</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="InstantGMT trains a teleoperation-grade general motion tracking policy for a humanoid in hours on one GPU, with the same network and deployment interface.">
+<meta name="description" content="InstantGMT: fast and smooth general motion tracking for humanoid teleoperation. Trained in minutes on one GPU, with PD targets 2.1–2.7× smoother than SuperMimic.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="InstantGMT">
-<meta property="og:title" content="InstantGMT">
-<meta property="og:description" content="General motion tracking for humanoid teleoperation, trained in hours on one GPU.">
+<meta property="og:title" content="InstantGMT: Fast and Smooth General Motion Tracking for Humanoid Teleoperation">
+<meta property="og:description" content="One general motion tracking policy for humanoid teleoperation: trained in minutes on one GPU, smooth by construction, gets up after falls.">
 <meta property="og:url" content="https://instantgmt.github.io/">
+<meta property="og:image" content="https://instantgmt.github.io/media/fig/teaser.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 <script>document.documentElement.classList.add("js")</script>
 <script src="assets/js/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="assets/js/motion-tree3d.js"></script>
-<script type="module" src="assets/js/speed-chart.js"></script>
+<script type="module" src="assets/js/motion-tree3d.js?v=4"></script>
+<script type="module" src="assets/js/speed-chart.js?v=3"></script>
 <script type="module" src="assets/js/videos.js"></script>
 <script src="assets/js/bg-fx.js" defer></script>
 </head>
@@ -28,21 +29,15 @@
 <div class="bgfx" aria-hidden="true"><canvas></canvas></div>
 <a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 10l5-3v10l-5-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-fig" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 15l5-4 4 3 3-2 6 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 20 20"><path d="M3 7l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
-
 <nav class="nav" aria-label="InstantGMT">
   <a class="nav-title" href="#top">Instant<span>GMT</span></a>
   <div class="nav-links">
+    <a href="#overview">Overview</a>
     <a href="#motions">Motions</a>
     <a href="#speed">Speed</a>
+    <a href="#smooth">Smoothness</a>
     <a href="#method">Method</a>
-    <a href="#skills">Skills</a>
-      <a href="#deploy">Deployment</a>
+    <a href="#deploy">Real robots</a>
   </div>
   <a class="pill out" href="#cite">Cite</a>
   <a class="pill solid" aria-disabled="true">Code soon</a>
@@ -55,12 +50,12 @@
   <div class="morph-stage" id="morphStage">
     <div class="morph-pin" id="morphPin">
       <h1 class="morph" aria-label="InstantGMT: Instant General Motion Tracking"><span aria-hidden="true">Instant<span class="x"> </span><wbr><span class="w"><b>G</b><span class="x">eneral </span></span><wbr><span class="w"><b>M</b><span class="x">otion </span></span><wbr><span class="w"><b>T</b><span class="x">racking</span></span></span></h1>
-      <p class="morph-tag">Hours, not a day.</p>
+      <p class="morph-tag">Fast and smooth.</p>
       <p class="morph-hint" aria-hidden="true">Scroll<svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
     </div>
   </div>
   <div class="wrap-copy hero-after">
-    <p class="hero-sub rv">General motion tracking for humanoid teleoperation, trained on one GPU.</p>
+    <p class="hero-sub rv">General motion tracking for humanoid teleoperation. Trained in minutes on one GPU, smooth enough for real motors.</p>
     <p class="hero-authors rv">Quang Huy Dao<sup>*</sup> · Dai-Nhan Duong<sup>*</sup> · Dinh Thuong Tran<sup>*</sup></p>
     <div class="hero-btns rv">
       <a class="btn solid" aria-disabled="true">Paper <span class="soon">soon</span></a>
@@ -74,20 +69,34 @@
       <figcaption class="vcap"><b>Real robots, live</b></figcaption>
     </figure>
     <div class="stats">
-      <div class="stat rv"><span class="v">15 min</span><span class="k">of training</span></div>
+      <div class="stat rv"><span class="v">15 min</span><span class="k">beats SuperMimic after 3&nbsp;h</span></div>
+      <div class="stat rv"><span class="v">2.1–2.7×</span><span class="k">smoother PD targets</span></div>
+      <div class="stat rv"><span class="v">96%</span><span class="k">of fallen poses: it stands up</span></div>
       <div class="stat rv"><span class="v">1 GPU</span><span class="k">RTX 5090</span></div>
-      <div class="stat rv"><span class="v">1–3</span><span class="k">falls in 198 held-out motions</span></div>
-      <div class="stat rv"><span class="v">0</span><span class="k">changes to network or rewards</span></div>
     </div>
   </div>
 </section>
 
+<!-- OVERVIEW -->
+<section class="sec mt-sec" id="overview">
+  <div class="wrap-copy story-head">
+    <p class="eyebrow rv">Overview</p>
+    <h2 class="h2 rv">Imagine. Learn fast.<br>Teleoperate.</h2>
+  </div>
+  <div class="wrap">
+    <figure class="rv" style="margin:0">
+      <div class="figcard"><a href="media/fig/teaser.webp" target="_blank" rel="noopener"><img src="media/fig/teaser.webp" width="2400" height="1135" loading="lazy" decoding="async" alt="Overview. (1) Trained in imagination: a learned world model imagines the future and the policy learns through the imagined rollout. (2) In 15 minutes: after 15 minutes, InstantGMT falls on fewer clips than SuperMimic after 3 hours; InstantGMT spins and stands up from the floor while SuperMimic falls. (3) Then, on real robots: two-robot carry, dribble and kick, lying down, get up, robot sparring, one-leg balance, deep squat, pick up."></a></div>
+      <figcaption class="figcap"><b>(1)</b> The policy learns through imagined rollouts of a learned world model. <b>(2)</b> After 15&nbsp;min on one GPU, it falls less than SuperMimic after 3&nbsp;h. <b>(3)</b> One policy teleoperates real G1 robots through live VR.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ONE POLICY, ENDLESS CHOICES, 15 MINUTES -->
-<section class="sec mt-sec" id="motions">
+<section class="sec" id="motions">
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">One policy, in minutes</p>
     <h2 class="h2 rv">Endless choices.<br>Learned in 15 minutes.</h2>
-    <p class="lede rv">One policy follows every branch of a live stream.</p>
+    <p class="lede rv">One policy follows every branch of a live stream. Pushes on.</p>
   </div>
   <div class="wrap">
     <div class="mt3 rv" id="mtree3">
@@ -142,9 +151,9 @@
     </div>
     <div class="stats">
       <div class="stat rv"><span class="v">15 min</span><span class="k">of training, every policy</span></div>
-      <div class="stat rv"><span class="v">1–3</span><span class="k">InstantGMT falls / 198</span></div>
-      <div class="stat rv"><span class="v">11–14</span><span class="k">SuperMimic</span></div>
-      <div class="stat rv"><span class="v">100–110</span><span class="k">PPO</span></div>
+      <div class="stat rv"><span class="v">1.0</span><span class="k">InstantGMT falls / 198</span></div>
+      <div class="stat rv"><span class="v">12.3</span><span class="k">SuperMimic</span></div>
+      <div class="stat rv"><span class="v">104.3</span><span class="k">PPO</span></div>
     </div>
     <p class="fnote mt-note rv">Motions: 100STYLE (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). G1 model: Unitree Robotics (BSD-3-Clause).</p>
   </div>
@@ -155,72 +164,113 @@
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">Speed</p>
     <h2 class="h2 rv">Same data. Same GPU.<br>A fraction of the time.</h2>
-    <p class="lede rv"><b>After 15 minutes, InstantGMT tracks better than SuperMimic after 3 hours.</b></p>
+    <p class="lede rv"><b>After 15 minutes, InstantGMT beats SuperMimic after 3 hours.</b> Fewer falls, lower error, less jerk.</p>
   </div>
-  <div class="wrap-mid">
+  <div class="wrap">
     <figure class="spd rv" id="speedChart">
       <div class="spd-legend" aria-hidden="true"><span class="s1">InstantGMT</span><span class="s2">SuperMimic</span><span class="s3">SuperMimic + our DR</span><span class="s4 dash">PPO</span></div>
-      <div class="spd-grid2">
+      <div class="spd-grid3">
         <div class="spd-p" data-k="falls"><h3>Falls on 198 held-out motions <em>log scale</em></h3></div>
         <div class="spd-p" data-k="body"><h3>Body tracking error <em>cm, lower is better</em></h3></div>
+        <div class="spd-p" data-k="jerk"><h3>PD-target jerk <em>× reference, lower is smoother</em></h3></div>
       </div>
       <details class="spd-table"><summary>Show the numbers</summary></details>
     </figure>
     <div class="stats">
       <div class="stat rv"><span class="v">15 min</span><span class="k">to 3.7&nbsp;cm error; SuperMimic 4.4&nbsp;cm at 3&nbsp;h</span></div>
-      <div class="stat rv"><span class="v">0–1</span><span class="k">falls at 3&nbsp;h; SuperMimic 12–19</span></div>
-      <div class="stat rv"><span class="v">19–24</span><span class="k">PPO falls at 12&nbsp;h</span></div>
-      <div class="stat rv"><span class="v">1.5×</span><span class="k">updates per second</span></div>
+      <div class="stat rv"><span class="v">0.7</span><span class="k">falls at 3&nbsp;h; SuperMimic 14.3</span></div>
+      <div class="stat rv"><span class="v">6 h</span><span class="k">still best on every metric</span></div>
+      <div class="stat rv"><span class="v">1.7×</span><span class="k">simulator steps per hour</span></div>
     </div>
-    <p class="fnote rv">198 held-out motions, calibrated G1, same 22.6&nbsp;h library and GPU. Line: mean over seeds; whisker: best and worst. With our randomization, SuperMimic reaches 3.3&nbsp;cm at 3&nbsp;h (InstantGMT 3.1&nbsp;cm).</p>
+    <p class="fnote rv">198 held-out motions, sim-to-sim in CPU MuJoCo on a calibrated G1; same 22.6&nbsp;h library and GPU. Line: mean of 3 seeds; whisker: seed range. SuperMimic uses our streaming goal. By 12&nbsp;h, SuperMimic + our DR is more accurate (2.9 vs 3.5&nbsp;cm) but still falls more (3.3 vs 0.3) with 1.6–2.5× the jerk.</p>
+  </div>
+</section>
+
+<!-- SMOOTHNESS -->
+<section class="sec" id="smooth">
+  <div class="wrap-copy story-head">
+    <p class="eyebrow rv">Smoothness</p>
+    <h2 class="h2 rv">Smooth by construction.</h2>
+    <p class="lede rv">The smoothing lives inside the action. <b>The gradient sees it.</b></p>
+  </div>
+  <div class="wrap">
+    <div class="sm-grid">
+      <div class="sm-card rv">
+        <h3>Accuracy vs. smoothness <em>3&nbsp;h · held-out motions · lower left is better</em></h3>
+        <svg class="tradeoff" viewBox="0 0 520 330" role="img" aria-label="Accuracy against jerk at 3 hours. SuperMimic with our DR: jerk 8.4, error 3.3 cm. With our jerk penalty: 4.4, 3.4 cm. With a low-pass filter: 4.2, 3.5 cm. With ten times the action-rate penalty: 2.5, 4.3 cm. InstantGMT: 4.0, 3.0 cm; with a filter: 2.2, 3.1 cm.">
+          <g>
+            <line class="gl" x1="46" x2="504" y1="236" y2="236"/><line class="gl" x1="46" x2="504" y1="162.7" y2="162.7"/><line class="gl" x1="46" x2="504" y1="89.3" y2="89.3"/><line class="gl" x1="46" x2="504" y1="16" y2="16"/>
+            <line class="gl" x1="46" x2="504" y1="280" y2="280"/>
+            <text class="tk" x="38" y="240" text-anchor="end">3.0</text><text class="tk" x="38" y="166.7" text-anchor="end">3.5</text><text class="tk" x="38" y="93.3" text-anchor="end">4.0</text><text class="tk" x="38" y="20" text-anchor="end">4.5</text>
+            <text class="tk" x="46" y="298" text-anchor="middle">0</text><text class="tk" x="137.6" y="298" text-anchor="middle">2</text><text class="tk" x="229.2" y="298" text-anchor="middle">4</text><text class="tk" x="320.8" y="298" text-anchor="middle">6</text><text class="tk" x="412.4" y="298" text-anchor="middle">8</text><text class="tk" x="504" y="298" text-anchor="middle">10</text>
+            <text class="ax" x="275" y="322" text-anchor="middle">PD-target jerk (× reference)</text>
+            <text class="ax" x="12" y="148" text-anchor="middle" transform="rotate(-90 12 148)">Body error (cm)</text>
+          </g>
+          <path class="ln sm" d="M430.7 192L247.5 177.3M430.7 192L160.5 45.3M430.7 192L238.4 162.7"/>
+          <path class="ln ig" d="M229.2 236L146.8 221.3"/>
+          <rect class="sm" x="425.2" y="186.5" width="11" height="11" rx="2"/>
+          <rect class="sm" x="242" y="171.8" width="11" height="11" rx="2"/>
+          <rect class="sm" x="155" y="39.8" width="11" height="11" rx="2"/>
+          <rect class="sm open" x="233.4" y="157.7" width="10" height="10" rx="2"/>
+          <circle class="ig" cx="229.2" cy="236" r="7"/>
+          <circle class="ig open" cx="146.8" cy="221.3" r="6"/>
+          <text class="lb sm" x="430.7" y="216" text-anchor="middle">SuperMimic + our DR</text>
+          <text class="lb sm" x="262" y="200">+ our jerk penalty</text>
+          <text class="lb sm" x="238.4" y="150" text-anchor="middle">+ filter</text>
+          <text class="lb sm" x="174" y="50">+ 10× action-rate penalty</text>
+          <text class="lb ig" x="242" y="256">InstantGMT</text>
+          <text class="lb ig" x="138" y="208" text-anchor="end">+ filter</text>
+          <text class="better" x="54" y="272">← smoother · more accurate ↓</text>
+        </svg>
+        <p>Penalizing or filtering SuperMimic buys smoothness with accuracy. InstantGMT starts lower and further left.</p>
+      </div>
+      <div class="sm-side">
+        <div class="sm-card rv">
+          <h3>An ODE inside the action</h3>
+          <div class="ode-eq">x<sub>t</sub> = (1 − β<sub>t</sub>) x<sub>t−1</sub> + β<sub>t</sub> u<sub>t</sub></div>
+          <p>Each joint's correction on the reference closes a fraction β of its gap to the command. It never overshoots. The policy sets β every step, and a jerk penalty inside the imagined rollout gets an exact gradient.</p>
+        </div>
+        <div class="sm-card rv">
+          <h3>Both parts matter <em>jerk, × reference</em></h3>
+          <table class="abl">
+            <thead><tr><th>Action</th><th>Held-out</th><th>VR</th><th>Ground</th></tr></thead>
+            <tbody>
+              <tr><td>no ODE, no jerk</td><td>21.4</td><td>5.5</td><td>60.6</td></tr>
+              <tr><td>no ODE</td><td>5.3</td><td>2.6</td><td>6.1</td></tr>
+              <tr><td>no jerk penalty</td><td>9.4</td><td>2.9</td><td>21.0</td></tr>
+              <tr class="ours"><td>InstantGMT</td><td class="best">3.9</td><td class="best">1.7</td><td class="best">4.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="fnote rv">Jerk: mean absolute third difference of the PD targets, divided by that of the reference. Trade-off: SuperMimic with our domain randomization at 3&nbsp;h. Ablation after 16k updates.</p>
   </div>
 </section>
 
 <!-- METHOD -->
-<section class="sec" id="method">
+<section class="sec band" id="method">
   <div class="wrap-copy story-head">
     <p class="eyebrow rv">Method</p>
-    <h2 class="h2 rv">One loop. Nothing wasted.</h2>
-    <p class="lede rv">SuperMimic's world-model loop, run faster. <b>Same policy.</b></p>
+    <h2 class="h2 rv">Trained in imagination.</h2>
+    <p class="lede rv">SuperMimic's world-model loop, adapted to a live stream.</p>
   </div>
-  <div class="wrap-mid">
-    <div class="loop rv">
-      <svg class="h" viewBox="0 0 1000 300" role="img" aria-label="Training loop: collect in simulation, fit the world model, imagine and backpropagate through it">
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86868b"/></marker>
-          <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0071e3"/></marker>
-        </defs>
-        <g class="nd"><rect x="20" y="80" width="250" height="150" rx="20"/><text class="t" x="44" y="128">Collect</text><text class="s" x="44" y="156">4096 robots in simulation</text><text class="s" x="44" y="178">teleop motion library</text><text class="s" x="44" y="206">→ replay buffer</text></g>
-        <g class="nd"><rect x="375" y="80" width="250" height="150" rx="20"/><text class="t" x="399" y="128">Fit</text><text class="s" x="399" y="156">differentiable world model</text><text class="s" x="399" y="178">Muon · CUDA graphs</text><text class="s" x="399" y="206">parallel-ankle closure inside</text></g>
-        <g class="nd hi"><rect x="730" y="80" width="250" height="150" rx="20"/><text class="t" x="754" y="128">Imagine</text><text class="s" x="754" y="156">32-step rollouts</text><text class="s" x="754" y="178">EMA policy · Muon</text><text class="s" x="754" y="206">CUDA graphs</text></g>
-        <path class="ar" d="M276 155H368" marker-end="url(#ah)"/>
-        <path class="ar" d="M631 155H723" marker-end="url(#ah)"/>
-        <path class="ar" d="M855 74V30H145V72" marker-end="url(#ah)"/>
-        <text class="s" x="500" y="22" text-anchor="middle">updated policy acts again · no host syncs</text>
-        <path class="bp" d="M940 262H770" marker-end="url(#ahb)"/>
-        <text class="bl" x="730" y="290">backprop through the world model</text>
-      </svg>
-      <svg class="v" viewBox="0 0 340 600" role="img" aria-label="Training loop: collect, fit, imagine">
-        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86868b"/></marker></defs>
-        <g class="nd"><rect x="30" y="10" width="270" height="130" rx="20"/><text class="t" x="54" y="54">Collect</text><text class="s" x="54" y="82">4096 robots in simulation</text><text class="s" x="54" y="110">→ replay buffer</text></g>
-        <g class="nd"><rect x="30" y="200" width="270" height="130" rx="20"/><text class="t" x="54" y="244">Fit</text><text class="s" x="54" y="272">world model · Muon</text><text class="s" x="54" y="300">CUDA graphs</text></g>
-        <g class="nd hi"><rect x="30" y="390" width="270" height="150" rx="20"/><text class="t" x="54" y="434">Imagine</text><text class="s" x="54" y="462">32 steps · EMA policy</text><text class="s" x="54" y="490">backprop through the model</text></g>
-        <path class="ar" d="M165 146V194" marker-end="url(#ah2)"/>
-        <path class="ar" d="M165 336V384" marker-end="url(#ah2)"/>
-        <path class="ar" d="M306 465H326V75H306" marker-end="url(#ah2)"/>
-      </svg>
-    </div>
+  <div class="wrap">
+    <figure class="rv figcol" style="margin:0 auto">
+      <div class="figcard"><a href="media/fig/pipeline.webp" target="_blank" rel="noopener"><img src="media/fig/pipeline.webp" width="1600" height="1418" loading="lazy" decoding="async" alt="Overview of InstantGMT. Top: a streaming goal built from the next received frames, and world-model RL training of one general tracking policy that covers ground motions, stream loss and getting up. Middle: the ODE-residual policy is trained through the frozen world model with a contact reward and a jerk penalty, with the exact gradient through the imagined rollout. Bottom: at deployment, a controller builds the goal from the operator's motion and the frozen policy outputs PD targets from proprioception."></a></div>
+      <figcaption class="figcap"><b>Top:</b> streaming goal and one policy for ground motions, stream loss and getting up. <b>Middle:</b> the ODE-residual policy, trained through imagined world-model rollouts. <b>Bottom:</b> real-time teleoperation.</figcaption>
+    </figure>
   </div>
-
-  <div class="wrap" style="margin-top:56px">
+  <div class="wrap" style="margin-top:44px">
     <div class="cards c3">
-      <article class="card rv"><span class="no">01</span><h3>An averaged policy</h3><p>Evaluate an EMA of the weights.</p></article>
-      <article class="card rv"><span class="no">02</span><h3>Muon</h3><p>Orthogonalized updates.</p></article>
-      <article class="card rv"><span class="no">03</span><h3>No host syncs</h3><p>The CPU never waits.</p></article>
-      <article class="card rv"><span class="no">04</span><h3>One graph per step</h3><p>Every update is a CUDA graph.</p></article>
-      <article class="card rv"><span class="no">05</span><h3>Read each motion once</h3><p>One gather per rollout, not ten.</p></article>
-      <article class="card rv"><span class="no">06</span><h3>The same policy</h3><p>Network and rewards unchanged.</p></article>
+      <article class="card rv"><span class="no">01</span><h3>Delayed tracking</h3><p>Five received frames, 80&nbsp;ms behind. No future frames needed.</p></article>
+      <article class="card rv"><span class="no">02</span><h3>ODE-residual action</h3><p>A correction on the reference that evolves smoothly.</p></article>
+      <article class="card rv"><span class="no">03</span><h3>Exact jerk gradient</h3><p>Penalized inside the imagined rollout, differentiated through.</p></article>
+      <article class="card rv"><span class="no">04</span><h3>Balance penalties</h3><p>Stay inside the support, even in slow motions.</p></article>
+      <article class="card rv"><span class="no">05</span><h3>Transition clips</h3><p>Train on the blends when the stream stops and returns.</p></article>
+      <article class="card rv"><span class="no">06</span><h3>Recovery windows</h3><p>Practice getting up within the tracking task.</p></article>
     </div>
+    <p class="fnote rv" style="text-align:center">Randomized per episode: PD gains, masses, armature, joint friction and damping, 0–20&nbsp;ms delay, pushes. Only the world model and critic see them.</p>
   </div>
 </section>
 
@@ -282,10 +332,27 @@
   </div>
 </section>
 
-<!-- DEPLOYMENT -->
-<section class="sec band" id="deploy">
+<!-- BEYOND TRACKING -->
+<section class="sec band" id="robust">
   <div class="wrap-copy story-head">
-    <p class="eyebrow rv">Deployment</p>
+    <p class="eyebrow rv">Beyond tracking</p>
+    <h2 class="h2 rv">Kneel. Lose the stream.<br>Get up.</h2>
+    <p class="lede rv">One policy, one 3&nbsp;h run. No separate get-up controller.</p>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><span class="v">1.0<small style="font-size:.5em;color:var(--ink3)"> / 112</small></span><span class="k">falls on unseen kneel and floor-sit clips</span></div>
+      <div class="stat rv"><span class="v">0<small style="font-size:.5em;color:var(--ink3)"> / 31</small></span><span class="k">falls through the deployment controller, stream ends included</span></div>
+      <div class="stat rv"><span class="v">≤ 3</span><span class="k">falls under 80&nbsp;ms latency, 400&nbsp;ms freezes or 50% drops; SuperMimic up to 19</span></div>
+      <div class="stat rv"><span class="v">96%</span><span class="k">of 768 fallen poses, it stands up; SuperMimic + our DR 41%, PPO never</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPLOYMENT -->
+<section class="sec" id="deploy">
+  <div class="wrap-copy story-head">
+    <p class="eyebrow rv">Real robots</p>
     <h2 class="h2 rv">From one GPU to the robot.</h2>
     <p class="lede rv">Live VR teleoperation. Real time, uncut.</p>
   </div>
@@ -299,6 +366,15 @@
       <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/box_two_robots.mp4?v=6" poster="media/real/box_two_robots.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots carry one box together"></video><figcaption class="vcap"><b>Carrying together</b></figcaption></figure>
       <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/soccer_two_robots.mp4?v=6" poster="media/real/soccer_two_robots.jpg?v=6" muted loop playsinline preload="none" aria-label="Two robots dribble and pass a ball"></video><figcaption class="vcap"><b>Footwork</b></figcaption></figure>
     </div>
+    <div class="vgrid c3" id="realMore" style="margin-top:14px">
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/pickup_box.mp4?v=1" poster="media/real/pickup_box.jpg?v=1" muted loop playsinline preload="none" aria-label="The robot picks up a large box from the floor with the operator, carries it and puts it down"></video><figcaption class="vcap"><b>Pick up and carry</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/kick_trap.mp4?v=1" poster="media/real/kick_trap.jpg?v=1" muted loop playsinline preload="none" aria-label="The robot follows the operator's footwork, traps and kicks a ball"></video><figcaption class="vcap"><b>Trap and kick</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/one_leg_kicks.mp4?v=1" poster="media/real/one_leg_kicks.jpg?v=1" muted loop playsinline preload="none" aria-label="The robot kicks on one leg, copying the operator"></video><figcaption class="vcap"><b>Kicks on one leg</b></figcaption></figure>
+    </div>
+    <div class="vgrid c2" style="margin-top:14px">
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/three_robots_squat.mp4?v=1" poster="media/real/three_robots_squat.jpg?v=1" muted loop playsinline preload="none" aria-label="Three robots, each following its own operator in VR, squat and stand up together"></video><figcaption class="vcap"><b>Three robots, three operators</b></figcaption></figure>
+      <figure class="rv" style="margin:0"><video class="vid" data-src="media/real/handshake.mp4?v=1" poster="media/real/handshake.jpg?v=1" muted loop playsinline preload="none" aria-label="Two robots, each following an operator in VR, walk up to each other and shake hands"></video><figcaption class="vcap"><b>Handshake</b></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -306,13 +382,13 @@
 <section class="sec paper" id="cite">
   <div class="wrap">
     <p class="eyebrow rv">Paper</p>
-    <h2 class="rv">InstantGMT: General Motion Tracking for Humanoid Teleoperation in Hours on One GPU</h2>
+    <h2 class="rv">InstantGMT: Fast and Smooth General Motion Tracking for Humanoid Teleoperation</h2>
     <p class="authors rv">Quang Huy Dao<sup>*</sup>, Dai-Nhan Duong<sup>*</sup>, Dinh Thuong Tran<sup>*</sup><br><span class="eq">* Equal contribution</span></p>
     <div class="bib rv">
       <div class="bib-head"><span>BibTeX</span><button class="copybtn" id="bibCopy" type="button">Copy</button></div>
 <pre id="bibText">@misc{instantgmt2026,
-  title  = {{InstantGMT}: General Motion Tracking for
-            Humanoid Teleoperation in Hours on One GPU},
+  title  = {{InstantGMT}: Fast and Smooth General Motion
+            Tracking for Humanoid Teleoperation},
   author = {Dao, Quang Huy and Duong, Dai-Nhan and Tran, Dinh Thuong},
   year   = {2026},
   note   = {Project page; paper in preparation},
