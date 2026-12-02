@@ -45,7 +45,7 @@
       x.style.maxWidth = "none";
       var w = x.getBoundingClientRect().width / fs;
       x.style.maxWidth = "";
-      x.style.setProperty("--w", (w + 0.02).toFixed(3) + "em");
+      x.style.setProperty("--w", (w + 0.05).toFixed(3) + "em");
     });
   }
   function update(){
@@ -58,7 +58,11 @@
   var queued = false;
   function onScroll(){ if (!queued){ queued = true; requestAnimationFrame(function(){ queued = false; update(); }); } }
   pin.style.setProperty("--p", "1"); measure(); update();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ pin.style.setProperty("--p", "1"); measure(); update(); });
+  // re-measure once the display font has really loaded (fonts.ready can resolve before it starts loading)
+  var remeasure = function(){ pin.style.setProperty("--p", "1"); measure(); update(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  if (document.fonts && document.fonts.load) document.fonts.load('600 64px "Space Grotesk"').then(remeasure, function(){});
+  window.addEventListener("load", remeasure);
   window.addEventListener("scroll", onScroll, {passive:true});
   window.addEventListener("resize", function(){ pin.style.setProperty("--p", "1"); measure(); update(); });
 })();

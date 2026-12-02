@@ -1,12 +1,15 @@
 /* InstantGMT project page. Visual language adapted from the SuperMimic project page
    (https://supermimic.github.io); layout ideas from the NablaMimic page (https://sailab.ai/nablamimic/). */
 :root{
-  --page:#eef5fc; --band:#e1edf9; --card:#ffffff; --fill:#d3e3f4; --hair:#c3d5e9;
-  --ink:#0d1b2a; --ink2:#4b5d73; --ink3:#7487a0;
-  --blue:#0a66c2; --blue-soft:#dcebfb; --green:#1a7f37;
+  --page:#fafbfd; --band:#f3f6fa; --card:#ffffff; --fill:#eef2f7; --hair:#e2e8f0;
+  --head:#0b1220; --ink:#1e293b; --ink2:#5b6878; --ink3:#8a96a6;
+  --blue:#0284c7; --blue-soft:#e0f2fe; --green:#059669;
+  --grad:linear-gradient(100deg,#0ea5e9 0%,#2563eb 100%);
+  --glow-1:rgba(14,165,233,.11); --glow-2:rgba(37,99,235,.07);
+  --shadow:0 14px 36px -18px rgba(15,23,42,.16); --nav-shadow:0 10px 30px -12px rgba(15,23,42,.12);
   --ph:#f7fbff; --ph-line:#9fbbdb;
-  --display:"Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
-  --text:"Inter","Helvetica Neue",Arial,sans-serif;
+  --display:"Space Grotesk","Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  --text:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --gut:16px; --wide:1200px; --mid:1000px; --copy:780px;
   --sec:72px; --r:20px;
@@ -16,16 +19,20 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --page:#07111e; --band:#0b1828; --card:#112136; --fill:#1a2c44; --hair:#26394f;
-    --ink:#eaf2fb; --ink2:#9db0c6; --ink3:#7489a3;
-    --blue:#4aa3ff; --blue-soft:#10294a; --green:#3fb950;
+    --head:#f5f9ff; --ink:#eaf2fb; --ink2:#9db0c6; --ink3:#7489a3;
+    --blue:#38bdf8; --blue-soft:#10294a; --green:#3fb950;
+    --grad:linear-gradient(100deg,#38bdf8 0%,#60a5fa 100%); --glow-1:transparent; --glow-2:transparent;
+    --shadow:none; --nav-shadow:none;
     --ph:#0c1a2b; --ph-line:#36557a;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --page:#07111e; --band:#0b1828; --card:#112136; --fill:#1a2c44; --hair:#26394f;
-  --ink:#eaf2fb; --ink2:#9db0c6; --ink3:#7489a3;
-  --blue:#4aa3ff; --blue-soft:#10294a; --green:#3fb950;
+  --head:#f5f9ff; --ink:#eaf2fb; --ink2:#9db0c6; --ink3:#7489a3;
+  --blue:#38bdf8; --blue-soft:#10294a; --green:#3fb950;
+  --grad:linear-gradient(100deg,#38bdf8 0%,#60a5fa 100%); --glow-1:transparent; --glow-2:transparent;
+  --shadow:none; --nav-shadow:none;
   --ph:#0c1a2b; --ph-line:#36557a;
   color-scheme:dark;
 }
@@ -33,7 +40,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:radial-gradient(1100px 620px at 12% -8%,var(--glow-1),transparent 62%),radial-gradient(900px 520px at 92% 2%,var(--glow-2),transparent 60%),var(--page);background-repeat:no-repeat;color:var(--ink);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
 b{font-weight:600}
@@ -303,7 +310,7 @@ html.mt3-live-on .replay-only{display:none}
 
 /* ---------- speed chart (falls and body error against training time) ---------- */
 .spd{margin:0;padding:20px 20px 14px;border-radius:var(--r);background:var(--card);border:1px solid var(--hair);position:relative;
-  --s1:#3a72ba; --s2:#cc7553; --s3:#4c9873; --s4:#909cac; --grid:rgba(19,33,49,.08); --ring:var(--card)}
+  --s1:#0284c7; --s2:#cc7553; --s3:#4c9873; --s4:#909cac; --grid:rgba(19,33,49,.08); --ring:var(--card)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .spd{--s1:#8fb4e0; --s2:#d99c80; --s3:#86c09e; --s4:#8291a5; --grid:rgba(234,242,251,.07)}}
 :root[data-theme="dark"] .spd{--s1:#8fb4e0; --s2:#d99c80; --s3:#86c09e; --s4:#8291a5; --grid:rgba(234,242,251,.07)}
 .spd-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13px/1.2 var(--text);color:var(--ink2);margin-bottom:10px}
@@ -387,7 +394,7 @@ html.mt3-live-on .replay-only{display:none}
 .sm-card h3 em{font:400 12px var(--text);color:var(--ink3);font-style:normal;margin-left:6px}
 .sm-card p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
 .sm-side{display:grid;gap:14px;min-width:0}
-.tradeoff{width:100%;height:auto;overflow:visible;--sm:#cc7553;--ig:#3a72ba}
+.tradeoff{width:100%;height:auto;overflow:visible;--sm:#cc7553;--ig:#0284c7}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tradeoff{--sm:#d99c80;--ig:#8fb4e0}}
 :root[data-theme="dark"] .tradeoff{--sm:#d99c80;--ig:#8fb4e0}
 .tradeoff .gl{stroke:var(--hair);stroke-width:1}
@@ -412,3 +419,14 @@ html.mt3-live-on .replay-only{display:none}
 .abl tbody tr:last-child td{border-bottom:0}
 .abl td.best{color:var(--blue);font-weight:600}
 .abl tr.ours td:first-child{font-weight:600;color:var(--ink)}
+
+/* ---------- slate + sky look: headings, gradient accents, soft card shadows, logo ---------- */
+.h2,.hx,.morph,.paper h2,.stat .v,.card h3,.sm-card h3{color:var(--head)}
+.morph .w>b,.nav-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:var(--blue)}
+.btn.solid,.pill.solid{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 20px -10px rgba(37,99,235,.55)}
+.stat,.card,.sm-card,.figcard,.bib{border:1px solid var(--hair);box-shadow:var(--shadow)}
+.spd{box-shadow:var(--shadow)}
+.mt3{box-shadow:var(--shadow)}
+.nav{box-shadow:var(--nav-shadow)}
+.vid{box-shadow:var(--shadow)}
